@@ -1,4 +1,4 @@
-# Earth Sim — Kids Science Game Plan
+# Earth Sim - Kids Science Game Plan
 
 > **Concept:** A simulation game where a barren, desert-like Earth slowly comes to life as kids add organisms and ecosystems. Teaches how living things depend on each other to survive and thrive.
 > **Target age:** Grades 4–8
