@@ -1,4 +1,4 @@
-# 🌍 Earth Sim — Kids Science Game Plan
+# Earth Sim — Kids Science Game Plan
 
 > **Concept:** A simulation game where a barren, desert-like Earth slowly comes to life as kids add organisms and ecosystems. Teaches how living things depend on each other to survive and thrive.
 > **Target age:** Grades 4–8
@@ -6,7 +6,7 @@
 
 ---
 
-## 🎯 Educational Goal
+## Educational Goal
 
 Teach kids that **Earth's ecosystems are interdependent** — no single organism survives alone. By building the ecosystem themselves, they intuitively learn:
 
@@ -17,7 +17,7 @@ Teach kids that **Earth's ecosystems are interdependent** — no single organism
 
 ---
 
-## 🌐 Core Concept
+## Core Concept
 
 The player is given a **barren, low-poly Earth** (desert/rock surface, no life, no water colour). They are given organisms and elements to place on the Earth. Each placement triggers chain reactions — the world slowly fills with colour, life, and sound as the ecosystem grows.
 
@@ -25,7 +25,7 @@ Wrong combinations (e.g. adding predators before prey exists) cause decline. The
 
 ---
 
-## 🎮 Gameplay Loop
+## Gameplay Loop
 
 ```
 Start → Barren Earth
@@ -38,14 +38,14 @@ Add Primary Consumers (insects, small fish, rabbits)
   ↓
 Add Secondary Consumers (birds, larger fish, foxes)
   ↓
-Earth thrives → level complete ✅
+Earth thrives → level complete 
 ```
 
 Each step is guided by a "hint" system — the Earth shows warning signs if something is missing (dry cracks = needs water, grey plants = needs pollinators, etc.)
 
 ---
 
-## 🗺️ Demo Scope (4-Day Build)
+## Demo Scope (4-Day Build)
 
 For the demo, focus on **one biome** to keep scope manageable.
 
@@ -64,7 +64,7 @@ For the demo, focus on **one biome** to keep scope manageable.
 
 ---
 
-## 🖥️ Tech Plan
+## Tech Plan
 
 **Platform:** Web (HTML/JS/Canvas) or Unity — TBD
 **Art style:** Low-poly 3D globe (inspired by reference image) or stylised 2D top-down
@@ -79,7 +79,7 @@ For the demo, focus on **one biome** to keep scope manageable.
 
 ---
 
-## 📅 4-Day Build Schedule
+## 4-Day Build Schedule
 
 ### Day 1 — Foundation
 - [ ] Set up project (framework decision)
@@ -107,7 +107,7 @@ For the demo, focus on **one biome** to keep scope manageable.
 
 ---
 
-## 🧠 Science Concepts Covered
+## Science Concepts Covered
 
 | Concept | Grade level | How it appears in game |
 |---|---|---|
@@ -120,7 +120,7 @@ For the demo, focus on **one biome** to keep scope manageable.
 
 ---
 
-## 💡 Future Expansion (Post-Demo)
+## Future Expansion (Post-Demo)
 
 - [ ] Multiple biomes: Ocean, Arctic, Rainforest, Desert
 - [ ] Human impact mechanic — pollution, deforestation, rewilding
@@ -130,7 +130,7 @@ For the demo, focus on **one biome** to keep scope manageable.
 
 ---
 
-## 🔗 Related Notes
+## Related Notes
 - [[Kids Game Ideas]] — original brainstorm
 - [[Forces and Motion Game]] — alternative car-based concept
 
