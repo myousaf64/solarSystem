@@ -4,6 +4,36 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<style>
+		/* Custom cursor theme - Dark mode */
+		:root {
+			--cursor-default: url('dark/cursor.png') 4 4, auto;
+			--cursor-pointer: url('dark/pointer.png') 4 4, pointer;
+			--cursor-grab: url('dark/grab.png') 10 10, grab;
+			--cursor-grabbing: url('dark/grab.png') 10 10, grabbing;
+			--cursor-text: url('dark/text-select.png') 4 4, text;
+		}
+		
+		body {
+			cursor: var(--cursor-default);
+		}
+		
+		a, button, [role="button"], input[type="button"], input[type="submit"] {
+			cursor: var(--cursor-pointer);
+		}
+		
+		[draggable="true"] {
+			cursor: var(--cursor-grab);
+		}
+		
+		[draggable="true"]:active {
+			cursor: var(--cursor-grabbing);
+		}
+		
+		input[type="text"], input[type="email"], input[type="password"], textarea, [contenteditable="true"] {
+			cursor: var(--cursor-text);
+		}
+	</style>
 
 	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
 <script id="cookie-law-info-gcm-var-js">
