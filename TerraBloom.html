@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TerraBloom — Bring Earth to Life</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5EDD8;
+    --cream-2:#EFE4C4;
+    --bark:#3A2A1F;
+    --forest:#214332;
+    --leaf:#7AB648;
+    --leaf-dark:#4F8A35;
+    --sky:#7DC4E0;
+    --sky-deep:#3E8FB0;
+    --sun:#F5C04A;
+    --orange:#E07A3E;
+    --soil:#A26538;
+    --plum:#5B3A6B;
+    --ink:#1B1B17;
+    --display:'Bricolage Grotesque', system-ui, sans-serif;
+    --body:'Nunito', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:800;letter-spacing:-0.02em;line-height:1}
+  a{color:inherit}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:var(--display);font-weight:700;letter-spacing:0.18em;text-transform:uppercase;font-size:13px;color:var(--forest)}
+
+  /* ============ NAV ============ */
+  nav.top{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 32px;
+    pointer-events:none;
+  }
+  nav.top > *{pointer-events:auto}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:800;font-size:22px;color:var(--forest);background:var(--cream);border:2px solid var(--forest);border-radius:999px;padding:10px 20px 10px 14px;box-shadow:0 4px 0 var(--forest)}
+  .brand .mark{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 32% 32%,#A8D86A 0 30%,#5FA03A 30% 60%,#3E7A2E 60% 100%);box-shadow:inset -3px -3px 0 rgba(0,0,0,.15)}
+  .play-cta{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--orange);color:#fff;
+    border:2px solid var(--bark);
+    border-radius:999px;
+    padding:14px 22px 14px 26px;
+    font-family:var(--display);font-weight:800;font-size:18px;
+    box-shadow:0 6px 0 var(--bark);
+    transition:transform .12s, box-shadow .12s;
+    text-decoration:none;
+  }
+  .play-cta:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--bark);background:#EC8550}
+  .play-cta:active{transform:translateY(6px);box-shadow:0 0 0 var(--bark)}
+  .play-cta .triangle{width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:2px}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    padding:140px 0 80px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 20% 0%, #BFE4F2 0%, transparent 55%),
+      radial-gradient(ellipse at 100% 30%, #FBE5B5 0%, transparent 55%),
+      var(--cream);
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(56px, 8vw, 124px);
+    color:var(--forest);
+    margin-bottom:24px;
+  }
+  .hero h1 .accent-bloom{color:var(--orange);position:relative;display:inline-block}
+  .hero h1 .accent-bloom::after{
+    content:"";position:absolute;left:-6px;right:-6px;bottom:6px;height:14px;
+    background:var(--sun);z-index:-1;border-radius:4px;
+  }
+  .hero p.lead{
+    font-size:22px;line-height:1.45;max-width:520px;color:#2a3b32;margin-bottom:32px;
+    font-weight:500;
+  }
+  .hero-ctas{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .btn-secondary{
+    display:inline-flex;align-items:center;gap:10px;
+    background:transparent;color:var(--forest);
+    border:2px solid var(--forest);border-radius:999px;
+    padding:14px 24px;font-family:var(--display);font-weight:700;font-size:18px;
+    text-decoration:none;
+  }
+  .age-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--leaf);color:#fff;
+    border:2px solid var(--bark);border-radius:999px;padding:8px 16px;
+    font-family:var(--display);font-weight:700;font-size:14px;
+    box-shadow:0 3px 0 var(--bark);
+    margin-bottom:24px;
+  }
+  .age-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+
+  /* Earth illustration */
+  .earth-stage{
+    position:relative;width:100%;aspect-ratio:1/1;max-width:560px;margin-left:auto;
+  }
+  .earth{
+    position:absolute;inset:6%;border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 28%, #E5F0CF 0%, #A9D879 18%, #7AB648 36%, #4F8A35 60%, #2C5A22 100%);
+    box-shadow:
+      inset -22px -28px 60px rgba(0,0,0,.35),
+      inset 18px 22px 40px rgba(255,255,255,.18),
+      0 30px 60px rgba(33,67,50,.25);
+    overflow:hidden;
+    border:3px solid var(--bark);
+  }
+  /* "thriving" half - left side has life */
+  .earth::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 35% 22% at 25% 35%, #4F8A35 0 60%, transparent 70%),
+      radial-gradient(ellipse 28% 18% at 18% 60%, #5FA03A 0 60%, transparent 70%),
+      radial-gradient(ellipse 22% 16% at 38% 72%, #7AB648 0 55%, transparent 70%),
+      radial-gradient(ellipse 18% 12% at 8% 42%, #3E7A2E 0 55%, transparent 70%);
+  }
+  /* "barren" half - right side desert */
+  .earth::after{
+    content:"";position:absolute;inset:0;left:55%;
+    background:
+      linear-gradient(110deg, transparent 0 8%, rgba(226,180,118,.95) 20% 100%),
+      radial-gradient(ellipse 30% 20% at 75% 30%, #E2B476 0 60%, transparent 70%),
+      radial-gradient(ellipse 25% 18% at 85% 65%, #C99963 0 60%, transparent 70%);
+    mix-blend-mode:normal;
+  }
+  /* clouds */
+  .cloud{position:absolute;background:#FFFDF6;border:3px solid var(--bark);border-radius:999px;}
+  .cloud.c1{width:120px;height:36px;top:14%;left:8%;animation:drift 14s ease-in-out infinite}
+  .cloud.c2{width:90px;height:28px;top:32%;right:6%;animation:drift 11s ease-in-out infinite reverse}
+  .cloud.c3{width:70px;height:24px;bottom:18%;left:18%;animation:drift 16s ease-in-out infinite}
+  @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(20px)}}
+
+  /* Sun */
+  .sun-icon{
+    position:absolute;top:-2%;right:6%;width:108px;height:108px;
+    animation:spin 24s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* floating sticker shapes */
+  .sticker{position:absolute;animation:float 6s ease-in-out infinite}
+  .sticker.s1{top:8%;left:4%;animation-delay:-1s}
+  .sticker.s2{bottom:10%;left:-2%;animation-delay:-3s}
+  .sticker.s3{bottom:4%;right:14%;animation-delay:-2s}
+  .sticker.s4{top:18%;right:-2%;animation-delay:-4s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 6deg))}}
+
+  /* Big curve transition */
+  .curve-down{
+    position:absolute;left:-5%;right:-5%;bottom:-1px;height:120px;
+    background:var(--cream-2);
+    border-radius:50% 50% 0 0/100% 100% 0 0;
+  }
+
+  /* ============ SECTION CHROME ============ */
+  section{position:relative;padding:120px 0}
+  .sec-eyebrow{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px}
+  .sec-eyebrow .dot{width:10px;height:10px;border-radius:50%;background:var(--orange)}
+  .sec-title{font-size:clamp(40px,5vw,72px);text-align:center;color:var(--forest);max-width:920px;margin:0 auto 20px}
+  .sec-sub{text-align:center;max-width:680px;margin:0 auto 60px;font-size:19px;color:#3a4a3f}
+
+  /* ============ WHAT IS IT ============ */
+  .what{background:var(--cream-2)}
+  .what-features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+  .feat{
+    background:#fff;border:2px solid var(--bark);border-radius:28px;
+    padding:32px 28px;box-shadow:0 8px 0 var(--bark);
+    position:relative;overflow:hidden;
+  }
+  .feat .icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;border:2px solid var(--bark);margin-bottom:20px}
+  .feat h3{font-size:24px;margin-bottom:10px;color:var(--forest)}
+  .feat p{color:#3a4a3f;font-size:17px}
+  .feat:nth-child(1) .icon{background:var(--leaf)}
+  .feat:nth-child(2) .icon{background:var(--sky)}
+  .feat:nth-child(3) .icon{background:var(--sun)}
+
+  /* curve up into next */
+  .curve-up{
+    position:absolute;left:-5%;right:-5%;top:-1px;height:120px;
+    background:var(--cream);border-radius:0 0 50% 50%/0 0 100% 100%;
+  }
+
+  /* ============ ECOSYSTEM (interactive) ============ */
+  .eco{background:var(--cream)}
+  #eco-app{margin-top:40px}
+
+  /* ============ LEARN ============ */
+  .learn{background:var(--forest);color:#fff;border-radius:48px 48px 0 0;}
+  .learn .sec-title{color:#FFEFC9}
+  .learn .sec-sub{color:#cfe3d4}
+  .learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .concept{
+    background:rgba(255,255,255,.06);
+    border:2px solid rgba(255,255,255,.18);
+    border-radius:24px;padding:28px;
+    transition:transform .2s, background .2s;
+  }
+  .concept:hover{transform:translateY(-4px);background:rgba(255,255,255,.1)}
+  .concept .grade{
+    display:inline-block;font-family:var(--display);font-weight:700;
+    font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+    background:var(--sun);color:var(--bark);padding:4px 10px;border-radius:999px;margin-bottom:14px;
+  }
+  .concept h4{font-size:22px;margin-bottom:8px;color:#fff}
+  .concept p{color:#cfe3d4;font-size:16px;line-height:1.5}
+
+  /* ============ TEACHERS ============ */
+  .teachers{background:var(--sky);position:relative;overflow:hidden}
+  .teachers-inner{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center}
+  .teachers h2{font-size:clamp(36px,4.5vw,60px);color:var(--forest);margin-bottom:18px}
+  .teachers p{font-size:18px;color:#1f3a3f;margin-bottom:28px;max-width:520px}
+  .teach-list{list-style:none;display:grid;gap:14px}
+  .teach-list li{display:flex;gap:14px;align-items:flex-start;font-weight:700;color:var(--forest);font-size:17px}
+  .teach-list .check{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--leaf);border:2px solid var(--bark);display:grid;place-items:center;color:#fff;box-shadow:0 3px 0 var(--bark)}
+  .teach-card{
+    background:#fff;border:2px solid var(--bark);border-radius:32px;
+    padding:32px;box-shadow:0 12px 0 var(--bark);
+    position:relative;
+  }
+  .teach-card .stamp{
+    position:absolute;top:-22px;right:-16px;
+    background:var(--orange);color:#fff;border:2px solid var(--bark);
+    border-radius:50%;width:90px;height:90px;display:grid;place-items:center;
+    font-family:var(--display);font-weight:800;font-size:13px;text-align:center;line-height:1;
+    box-shadow:0 4px 0 var(--bark);transform:rotate(-8deg);
+  }
+  .teach-stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+  .teach-stat div{background:var(--cream);border:2px solid var(--bark);border-radius:18px;padding:14px}
+  .teach-stat .num{font-family:var(--display);font-weight:800;font-size:34px;color:var(--orange);line-height:1}
+  .teach-stat .lbl{font-size:13px;font-weight:700;color:var(--forest);margin-top:4px}
+  .teach-quote{font-style:italic;color:#3a4a3f;font-size:17px;line-height:1.5}
+  .teach-cite{margin-top:14px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--forest)}
+  .teach-cite .av{width:36px;height:36px;border-radius:50%;background:var(--leaf);border:2px solid var(--bark)}
+
+  /* ============ ROADMAP ============ */
+  .roadmap{background:var(--cream-2)}
+  .road-track{
+    position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px;
+  }
+  .road-line{position:absolute;left:6%;right:6%;top:48px;height:6px;background:repeating-linear-gradient(90deg,var(--bark) 0 12px, transparent 12px 22px);z-index:0}
+  .road-stop{position:relative;z-index:1;text-align:center}
+  .road-stop .pin{
+    width:96px;height:96px;border-radius:50%;
+    border:3px solid var(--bark);background:#fff;
+    display:grid;place-items:center;margin:0 auto 18px;
+    box-shadow:0 6px 0 var(--bark);
+  }
+  .road-stop:nth-child(1) .pin{background:var(--leaf)}
+  .road-stop:nth-child(2) .pin{background:var(--sky)}
+  .road-stop:nth-child(3) .pin{background:var(--sun)}
+  .road-stop:nth-child(4) .pin{background:var(--orange)}
+  .road-stop .when{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+  .road-stop h4{font-size:20px;color:var(--forest);margin-bottom:8px;line-height:1.1}
+  .road-stop p{font-size:15px;color:#3a4a3f}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--bark);color:#F5EDD8;padding:80px 0 40px;position:relative;overflow:hidden}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:48px}
+  .foot-brand h3{font-family:var(--display);font-weight:800;font-size:42px;margin-bottom:12px;color:var(--sun)}
+  .foot-brand p{color:#d8c8a8;max-width:380px;margin-bottom:24px}
+  footer h5{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:16px;color:var(--sun)}
+  footer ul{list-style:none;display:grid;gap:10px}
+  footer ul a{text-decoration:none;color:#F5EDD8;opacity:.85;font-size:15px}
+  footer ul a:hover{opacity:1;text-decoration:underline}
+  .foot-bot{border-top:1px solid rgba(245,237,216,.15);padding-top:24px;display:flex;justify-content:space-between;color:#A89977;font-size:14px}
+
+  /* responsive */
+  @media (max-width: 960px){
+    .hero{padding-top:110px}
+    .hero-grid,.teachers-inner{grid-template-columns:1fr;gap:40px}
+    .what-features,.learn-grid,.road-track{grid-template-columns:1fr 1fr}
+    .road-line{display:none}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width: 620px){
+    .wrap{padding:0 20px}
+    nav.top{padding:14px 16px}
+    .brand{font-size:16px;padding:8px 14px 8px 10px}
+    .brand .mark{width:22px;height:22px}
+    .play-cta{padding:12px 16px;font-size:15px}
+    .what-features,.learn-grid,.road-track{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    section{padding:80px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="brand">
+    <span class="mark"></span>
+    <span>TerraBloom</span>
+  </div>
+  <a href="#play" class="play-cta" id="play-btn">
+    <span>Play Game</span>
+    <span class="triangle"></span>
+  </a>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" data-screen-label="01 Hero">
+  <!-- background stickers -->
+  <svg class="sticker s1" style="--r:-12deg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+    <path d="M40 6 L48 30 L72 30 L52 46 L60 70 L40 56 L20 70 L28 46 L8 30 L32 30 Z" fill="#F5C04A" stroke="#3A2A1F" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <svg class="sticker s2" style="--r:8deg" width="100" height="80" viewBox="0 0 100 80" fill="none">
+    <path d="M14 60 L36 22 L58 50 L78 18 L94 60 Z" fill="#7AB648" stroke="#3A2A1F" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M14 60 L94 60" stroke="#3A2A1F" stroke-width="3"/>
+  </svg>
+  <svg class="sticker s3" style="--r:18deg" width="74" height="74" viewBox="0 0 74 74" fill="none">
+    <circle cx="37" cy="37" r="22" fill="#7DC4E0" stroke="#3A2A1F" stroke-width="3"/>
+    <path d="M22 40 Q30 30 37 38 T54 38" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <svg class="sticker s4" style="--r:-6deg" width="86" height="86" viewBox="0 0 86 86" fill="none">
+    <path d="M43 8 L60 28 L76 26 L70 46 L80 62 L60 64 L52 80 L40 66 L24 76 L24 58 L8 50 L22 38 L16 22 L34 22 Z" fill="#E07A3E" stroke="#3A2A1F" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="age-badge">Made for Grades 4–8</span>
+      <h1>Bring Earth to <span class="accent-bloom">Life.</span></h1>
+      <p class="lead">A playful science game where you build a planet from scratch. Drop in sunlight, sprinkle some grass, summon the bees — and watch a barren world bloom into a thriving ecosystem.</p>
+      <div class="hero-ctas">
+        <a href="#play" class="play-cta">
+          <span>Play Game</span>
+          <span class="triangle"></span>
+        </a>
+        <a href="#what" class="btn-secondary">How it works ↓</a>
+      </div>
+    </div>
+
+    <div class="earth-stage" aria-hidden="true">
+      <!-- sun -->
+      <svg class="sun-icon" viewBox="0 0 108 108">
+        <g>
+          <circle cx="54" cy="54" r="26" fill="#F5C04A" stroke="#3A2A1F" stroke-width="3"/>
+          <g stroke="#3A2A1F" stroke-width="3" stroke-linecap="round">
+            <line x1="54" y1="6" x2="54" y2="20"/>
+            <line x1="54" y1="88" x2="54" y2="102"/>
+            <line x1="6" y1="54" x2="20" y2="54"/>
+            <line x1="88" y1="54" x2="102" y2="54"/>
+            <line x1="20" y1="20" x2="30" y2="30"/>
+            <line x1="78" y1="78" x2="88" y2="88"/>
+            <line x1="20" y1="88" x2="30" y2="78"/>
+            <line x1="78" y1="30" x2="88" y2="20"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="earth">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+      </div>
+
+      <!-- low-poly mountain peeking out -->
+      <svg style="position:absolute;left:8%;bottom:8%;width:36%" viewBox="0 0 200 100">
+        <path d="M0 100 L50 30 L90 70 L130 20 L200 100 Z" fill="#4F8A35" stroke="#3A2A1F" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M50 30 L70 50 L40 50 Z" fill="#FFFDF6" stroke="#3A2A1F" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M130 20 L150 45 L115 45 Z" fill="#FFFDF6" stroke="#3A2A1F" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- tiny tree -->
+      <svg style="position:absolute;left:34%;bottom:24%;width:18%" viewBox="0 0 80 100">
+        <rect x="34" y="60" width="12" height="34" fill="#7B5230" stroke="#3A2A1F" stroke-width="3"/>
+        <path d="M40 4 L66 40 L52 40 L74 70 L6 70 L28 40 L14 40 Z" fill="#5FA03A" stroke="#3A2A1F" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="curve-down"></div>
+</header>
+
+<!-- ===================== WHAT IS IT ===================== -->
+<section class="what" id="what" data-screen-label="02 What">
+  <div class="wrap">
+    <div class="sec-eyebrow"><span class="dot"></span><span class="eyebrow">What is TerraBloom?</span><span class="dot"></span></div>
+    <h2 class="sec-title">A barren planet. A bunch of organisms. <span style="color:var(--orange)">You decide what lives.</span></h2>
+    <p class="sec-sub">TerraBloom drops you onto a lifeless Earth with a deck of organisms in your hand. Place them in the right order — sun, water, plants, then animals — and watch your planet bloom. Get it wrong, and things wilt fast.</p>
+
+    <div class="what-features">
+      <div class="feat">
+        <div class="icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="6" fill="#fff" stroke="#3A2A1F" stroke-width="2"/>
+            <g stroke="#3A2A1F" stroke-width="2" stroke-linecap="round">
+              <line x1="16" y1="2" x2="16" y2="7"/><line x1="16" y1="25" x2="16" y2="30"/>
+              <line x1="2" y1="16" x2="7" y2="16"/><line x1="25" y1="16" x2="30" y2="16"/>
+              <line x1="6" y1="6" x2="9" y2="9"/><line x1="23" y1="23" x2="26" y2="26"/>
+              <line x1="6" y1="26" x2="9" y2="23"/><line x1="23" y1="9" x2="26" y2="6"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Build the food web</h3>
+        <p>Producers, consumers, decomposers — kids learn the food chain by literally building one, one card at a time.</p>
+      </div>
+
+      <div class="feat">
+        <div class="icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4 C20 12, 26 14, 26 20 a10 10 0 0 1 -20 0 C6 14, 12 12, 16 4 Z" fill="#fff" stroke="#3A2A1F" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Cause &amp; effect, live</h3>
+        <p>Add bees → flowers bloom → birds arrive. Each placement triggers a real chain reaction kids can watch unfold on their planet.</p>
+      </div>
+
+      <div class="feat">
+        <div class="icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 26 L16 16" stroke="#3A2A1F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 16 C10 14, 6 10, 8 4 C14 4, 18 8, 16 16 Z" fill="#fff" stroke="#3A2A1F" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 16 C22 14, 26 10, 24 4 C18 4, 14 8, 16 16 Z" fill="#fff" stroke="#3A2A1F" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Mistakes are the lesson</h3>
+        <p>Drop a fox before there are rabbits? The earth cracks, the fox starves. Failure is feedback — and weirdly fun.</p>
+      </div>
+    </div>
+  </div>
+  <div class="curve-up" style="background:var(--cream)"></div>
+</section>
+
+<!-- ===================== INTERACTIVE ECOSYSTEM ===================== -->
+<section class="eco" id="eco" data-screen-label="03 Ecosystem">
+  <div class="wrap">
+    <div class="sec-eyebrow"><span class="dot"></span><span class="eyebrow">Try it now</span><span class="dot"></span></div>
+    <h2 class="sec-title">Click an organism. <span style="color:var(--leaf-dark)">Watch the world react.</span></h2>
+    <p class="sec-sub">A tiny preview of the real game. Tap any card below to drop it onto the planet and see what changes. Build them up in the right order to make Earth bloom.</p>
+
+    <div id="eco-app"></div>
+  </div>
+</section>
+
+<!-- ===================== LEARN ===================== -->
+<section class="learn" data-screen-label="04 Learn">
+  <div class="wrap">
+    <div class="sec-eyebrow"><span class="dot" style="background:var(--sun)"></span><span class="eyebrow" style="color:var(--sun)">What kids learn</span><span class="dot" style="background:var(--sun)"></span></div>
+    <h2 class="sec-title">Real science, hidden inside a really fun game.</h2>
+    <p class="sec-sub">Every placement, every chain reaction, every wilting plant maps to a science standard. Here's what kids pick up while they're busy growing trees.</p>
+
+    <div class="learn-grid">
+      <div class="concept"><span class="grade">Grade 4–5</span><h4>Food chains</h4><p>Sun feeds grass. Grass feeds rabbits. Rabbits feed foxes. Players literally place each link in order.</p></div>
+      <div class="concept"><span class="grade">Grade 4–5</span><h4>Producers vs consumers</h4><p>Each organism card is labelled. Plants make food, animals eat it — kids see the difference instead of memorising it.</p></div>
+      <div class="concept"><span class="grade">Grade 5–6</span><h4>Interdependence</h4><p>Remove one species and watch the whole web wobble. The lesson sticks because the planet visibly suffers.</p></div>
+      <div class="concept"><span class="grade">Grade 6–7</span><h4>Ecosystems</h4><p>A health meter tracks the whole biome. Kids learn what makes one tick — and what makes one collapse.</p></div>
+      <div class="concept"><span class="grade">Grade 6–7</span><h4>Abiotic vs biotic</h4><p>Sunlight and water unlock everything else. Kids feel the difference between living and non-living factors.</p></div>
+      <div class="concept"><span class="grade">Grade 7–8</span><h4>Biodiversity</h4><p>More species = higher score. The game rewards complexity, the way real ecosystems do.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEACHERS / PARENTS ===================== -->
+<section class="teachers" data-screen-label="05 Teachers">
+  <div class="wrap teachers-inner">
+    <div>
+      <span class="eyebrow" style="color:var(--forest)">For grown-ups</span>
+      <h2 style="margin-top:10px">Built for the classroom (and the kitchen table).</h2>
+      <p>TerraBloom is a 15-minute lesson kids actually want to repeat. Aligned to common science standards, playable on any browser, zero setup.</p>
+      <ul class="teach-list">
+        <li><span class="check">✓</span><span>Maps to NGSS &amp; MOE Science (Grades 4–8)</span></li>
+        <li><span class="check">✓</span><span>Browser-based — no installs, no logins</span></li>
+        <li><span class="check">✓</span><span>Built-in hint system catches kids when they get stuck</span></li>
+        <li><span class="check">✓</span><span>Free demo. One biome. Future biomes coming.</span></li>
+      </ul>
+    </div>
+
+    <div class="teach-card">
+      <div class="stamp">FREE<br>DEMO</div>
+      <div class="teach-stat">
+        <div><div class="num">8</div><div class="lbl">Organisms in demo</div></div>
+        <div><div class="num">15<span style="font-size:18px">min</span></div><div class="lbl">Avg. play session</div></div>
+        <div><div class="num">6</div><div class="lbl">Science concepts</div></div>
+        <div><div class="num">1</div><div class="lbl">Biome (more soon)</div></div>
+      </div>
+      <p class="teach-quote">"Finally a science game where my students argue about food webs at recess. They're not even looking for the right answer — they're looking for the prettiest planet."</p>
+      <div class="teach-cite"><span class="av"></span><span>— Placeholder quote, swap with real teacher feedback</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section class="roadmap" data-screen-label="06 Roadmap">
+  <div class="wrap">
+    <div class="sec-eyebrow"><span class="dot"></span><span class="eyebrow">What's next</span><span class="dot"></span></div>
+    <h2 class="sec-title">One biome today. <span style="color:var(--orange)">A whole planet, soon.</span></h2>
+    <p class="sec-sub">The grassland demo is just the start. Here's where TerraBloom is headed.</p>
+
+    <div class="road-track">
+      <div class="road-line"></div>
+
+      <div class="road-stop">
+        <div class="pin">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M6 36 L18 14 L26 26 L38 8" stroke="#3A2A1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M6 36 L38 36" stroke="#3A2A1F" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="when">Now</div>
+        <h4>Grassland Demo</h4>
+        <p>Sun, rain, grass, bees, rabbits, foxes — the full grassland chain.</p>
+      </div>
+
+      <div class="road-stop">
+        <div class="pin">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M4 30 Q12 14 20 22 T36 22" stroke="#3A2A1F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 30 L36 30" stroke="#3A2A1F" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="when">Next</div>
+        <h4>Ocean &amp; Arctic biomes</h4>
+        <p>Plankton, whales, polar bears. Three biomes the player can switch between.</p>
+      </div>
+
+      <div class="road-stop">
+        <div class="pin">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" fill="none" stroke="#3A2A1F" stroke-width="3"/><path d="M20 6 L20 20 L28 24" stroke="#3A2A1F" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+        </div>
+        <div class="when">Soon</div>
+        <h4>Time-lapse mode</h4>
+        <p>Hit fast-forward and watch a hundred years pass on your custom-built planet.</p>
+      </div>
+
+      <div class="road-stop">
+        <div class="pin">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="14" cy="20" r="6" fill="none" stroke="#3A2A1F" stroke-width="3"/><circle cx="26" cy="20" r="6" fill="none" stroke="#3A2A1F" stroke-width="3"/></svg>
+        </div>
+        <div class="when">Later</div>
+        <h4>Build with friends</h4>
+        <p>Two kids, two planets, one shared goal. Multiplayer ecosystems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer data-screen-label="07 Footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <h3>TerraBloom</h3>
+        <p>A barren planet, a deck of organisms, and a kid with a wild idea. That's all it takes to learn how Earth really works.</p>
+        <a href="#play" class="play-cta">
+          <span>Play Game</span><span class="triangle"></span>
+        </a>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#what">What is TerraBloom</a></li>
+          <li><a href="#eco">Try the cards</a></li>
+          <li><a href="#play">Play the demo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>For grown-ups</h5>
+        <ul>
+          <li><a href="#">Teacher guide</a></li>
+          <li><a href="#">Standards alignment</a></li>
+          <li><a href="#">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 TerraBloom. A small planet-sized side project.</span>
+      <span>Made with ♻︎ for curious kids.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== React app for interactive ecosystem ===== -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="ecosystem.jsx" type="text/babel"></script>
+
+</body>
+</html>
