@@ -2,7 +2,6 @@
 
 > **Concept:** A simulation game where a barren, desert-like Earth slowly comes to life as kids add organisms and ecosystems. Teaches how living things depend on each other to survive and thrive.
 > **Target age:** Grades 4–8
-> **Build time:** 4 days (demo scope)
 
 ---
 
@@ -45,11 +44,7 @@ Each step is guided by a "hint" system the Earth shows warning signs if somethin
 
 ---
 
-## Demo Scope (4-Day Build)
-
-For the demo, focus on **one biome** to keep scope manageable.
-
-### Recommended: Grassland biome
+### Grassland biome
 
 | Element | Type | Unlocks |
 |---|---|---|
