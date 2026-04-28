@@ -1,6 +1,7 @@
 # TerraBloom: 9 Organisms Per Stage
 
 ## Stage 1: Barren Land
+
 No organisms yet, but these **pioneering microbes** are ready to colonize:
 
 1. **Cyanobacteria** — First photosynthesizers; produce oxygen
@@ -16,6 +17,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 2: Water
+
 **Visual:** Rivers, lakes, puddles. Aquatic microbiome awakens.
 
 1. **Algae (green)** — Foundation of aquatic food chain
@@ -31,6 +33,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 3: Soil Formation
+
 **Visual:** Brown/tan soil layer appears. Decomposition begins.
 
 1. **Earthworms (segmented)** — Tunnel, aerate, mix soil
@@ -46,6 +49,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 4: Grass & Landforms
+
 **Visual:** Green meadows, rolling hills, grass coverage spreads.
 
 1. **Fescue grass** — Drought-tolerant, deep roots
@@ -61,6 +65,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 5: Trees & Forests
+
 **Visual:** Green canopy, taller vegetation, forest emerges.
 
 1. **Oak tree** — Slow-growing; produces acorns (animal food)
@@ -76,6 +81,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 6: Clouds & Weather
+
 **Visual:** Clouds appear, rain cycles, atmospheric moisture visible.
 
 1. **Water vapor-condensing bacteria** — Nucleation sites for cloud formation
@@ -91,6 +97,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 7a: Small Herbivores & Insects
+
 **Visual:** Bugs, butterflies, grasshoppers visible on grass.
 
 1. **Honeybees** — Pollinators; active and visible
@@ -106,6 +113,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 7b: Herbivores (Mammals & Larger Animals)
+
 **Visual:** Grazing animals roaming meadows and forests.
 
 1. **Rabbits** — Small, hoppy; visible in grass
@@ -121,6 +129,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 7c: Carnivores & Predators
+
 **Visual:** Hunters appear; foxes, birds of prey, balance the ecosystem.
 
 1. **Red fox** — Classic predator; hunts rabbits
@@ -136,6 +145,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 8: Civilization (Humans & Settlement)
+
 **Visual:** Houses, farms, roads, human structures appear.
 
 1. **Humans (farmers)** — Place structures; cultivate land
@@ -151,6 +161,7 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 ---
 
 ## Stage 9: Technology & Industry
+
 **Visual:** Cities expand, planes in sky, advanced infrastructure, pollution (optional).
 
 1. **Factory workers (humans in industry)** — Operate machines
@@ -167,19 +178,19 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 
 ## Stage Progression Summary
 
-| Stage | Theme | Key Organism Count | Focus |
-|-------|-------|-------------------|-------|
-| 1 | Genesis | 9 pioneer microbes | Origin |
-| 2 | Water | 9 aquatic species | Hydration |
-| 3 | Soil | 9 decomposers | Foundation |
-| 4 | Green | 9 plants/grasses | Coverage |
-| 5 | Forest | 9 trees/forest | Canopy |
-| 6 | Weather | 9 atmospheric | Atmosphere |
-| 7a | Insects | 9 small animals | Movement |
-| 7b | Herbivores | 9 mammals | Grazing |
-| 7c | Predators | 9 carnivores | Balance |
-| 8 | Civilization | 9 human-related | Humanity |
-| 9 | Technology | 9 industrial/hybrid | Future |
+| Stage | Theme        | Key Organism Count  | Focus      |
+| ----- | ------------ | ------------------- | ---------- |
+| 1     | Genesis      | 9 pioneer microbes  | Origin     |
+| 2     | Water        | 9 aquatic species   | Hydration  |
+| 3     | Soil         | 9 decomposers       | Foundation |
+| 4     | Green        | 9 plants/grasses    | Coverage   |
+| 5     | Forest       | 9 trees/forest      | Canopy     |
+| 6     | Weather      | 9 atmospheric       | Atmosphere |
+| 7a    | Insects      | 9 small animals     | Movement   |
+| 7b    | Herbivores   | 9 mammals           | Grazing    |
+| 7c    | Predators    | 9 carnivores        | Balance    |
+| 8     | Civilization | 9 human-related     | Humanity   |
+| 9     | Technology   | 9 industrial/hybrid | Future     |
 
 ---
 
@@ -187,6 +198,5 @@ No organisms yet, but these **pioneering microbes** are ready to colonize:
 
 - **Visibility:** Not all 9 need to be visible at once. Show 2–3 representative organisms per stage.
 - **Depth:** Use the full list for lore/encyclopedia entries when player clicks an organism.
-- **Layering:** Earlier stages stay present; adding a new stage adds organisms *on top* of previous ones.
-- **Balance:** Stage 8–9 can introduce *conflict* (pollution, habitat loss) if humans aren't managed carefully.
-
+- **Layering:** Earlier stages stay present; adding a new stage adds organisms _on top_ of previous ones.
+- **Balance:** Stage 8–9 can introduce _conflict_ (pollution, habitat loss) if humans aren't managed carefully.
