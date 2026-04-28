@@ -1,2 +1,10 @@
 node_modules/
 .scannerwork
+
+# Local-only content not needed in repository
+Job/
+uploads/
+
+# OS and Windows alternate stream artifacts
+.DS_Store
+*:Zone.Identifier
