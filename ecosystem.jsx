@@ -1,4 +1,4 @@
-/* TerraBloom — Interactive ecosystem globe + organism cards */
+/* TerraBloom Interactive ecosystem globe + organism cards */
 const { useState, useMemo } = React;
 
 const ORGANISMS = [
@@ -200,7 +200,7 @@ function App(){
           })}
         </div>
         <p style={{fontSize:13, color:'#7B6A4F', marginTop:14, lineHeight:1.5}}>
-          Hint: start with the abiotic foundations (sun, rain) — plants come next, then animals.
+          Hint: start with the abiotic foundations (sun, rain) plants come next, then animals.
         </p>
       </div>
 
