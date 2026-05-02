@@ -104,5 +104,3 @@ Each step is guided by a "hint" system the Earth shows warning signs if somethin
 - [[Forces and Motion Game]] alternative car-based concept
 
 ---
-
-_Created: 25/4/2026_
