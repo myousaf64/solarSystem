@@ -75,38 +75,6 @@ Each step is guided by a "hint" system the Earth shows warning signs if somethin
 
 ---
 
-## 4-Day Build Schedule
-
-### Day 1 Foundation
-
-- [ ] Set up project (framework decision)
-- [ ] Build the globe / world visual
-- [ ] Implement barren Earth starting state
-- [ ] Basic click/place interaction
-
-### Day 2 Core Logic
-
-- [ ] Build state system (track placed organisms)
-- [ ] Implement chain reaction rules (if/then logic)
-- [ ] Visual transitions (barren → green as life is added)
-- [ ] Add 4–5 organisms from the demo set
-
-### Day 3 Polish + Feedback
-
-- [ ] Health/thriving meter UI
-- [ ] Warning indicators (cracked earth, wilting plants)
-- [ ] Sound effects (birds, wind, rain)
-- [ ] Organism info cards (tap to learn what each one does)
-
-### Day 4 Content + Testing
-
-- [ ] Complete the full grassland biome chain
-- [ ] Add introductory tutorial / first-time guidance
-- [ ] Bug fixes and playtesting with a kid if possible
-- [ ] Export / deploy demo
-
----
-
 ## Science Concepts Covered
 
 | Concept                   | Grade level | How it appears in game             |
