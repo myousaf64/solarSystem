@@ -10,9 +10,9 @@
  * To tweak the grid, override these custom properties in your own :root {}
  * or any selector:
  *   --grid-size        Minor grid spacing (default 19px ≈ 5 mm at 96 DPI)
- *   --grid-color       Minor line colour   (default: very faint warm brown)
- *   --grid-color-major Major line colour   (every 5 minor squares ≈ 25 mm)
- *   --grid-bg          Page background colour
+ *   --grid-color       Minor line color    (default: very faint warm brown)
+ *   --grid-color-major Major line color    (every 5 minor squares ≈ 25 mm)
+ *   --grid-bg          Page background color
  */
 :root {
   /* ~5 mm at 96 DPI — change to suit your target device density */
