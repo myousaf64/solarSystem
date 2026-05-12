@@ -762,12 +762,15 @@
       }
       .foot-top {
         display: grid;
-        grid-template-columns: 1.2fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 28px;
         margin-bottom: 32px;
         align-items: start;
         justify-items: center;
         text-align: center;
+      }
+      .foot-brand {
+        grid-column: 1 / -1;
       }
       .foot-brand h3 {
         font-family: var(--display);
