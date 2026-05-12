@@ -56,7 +56,7 @@
       const missing = getMissingRequirementNames(id, placed, organisms).join(" & ");
       return {
         nextPlaced: new Set(placed),
-        warning: `${organism.name} need ${missing} first!`,
+        warning: `${organism.name} needs ${missing} first!`,
         pulseId: `${id}-shake`,
         warningTimeoutMs: 2400,
         pulseTimeoutMs: 500,

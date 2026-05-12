@@ -75,6 +75,29 @@ Each step is guided by a "hint" system the Earth shows warning signs if somethin
 
 ---
 
+## MVP Implemented in this Repository (Layout + Concept Demo)
+
+The current implementation focuses on a **single playable grassland demo slice** for Grades 4–8:
+
+- `TerraBloom.html` acts as the **marketing/intro page**
+- `game.html` is the **playable layout prototype**
+- Uses the existing 8-step progression:
+  - Sunlight → Rain → Grass/Trees → Bees/Rabbits → Birds/Foxes
+- Demonstrates ecosystem interdependence through:
+  - unlock-order card placement
+  - ecosystem health meter + stage labels
+  - reversible dependency collapse when key organisms are removed
+  - kid-friendly learning panel (objective, chain reaction, why-it-matters)
+
+### Explicitly Deferred (Not in MVP)
+
+- Full simulation/population math
+- Advanced weather/human industry loops
+- Multi-biome progression
+- Save/load and long-term progression systems
+
+---
+
 ## Science Concepts Covered
 
 | Concept                   | Grade level | How it appears in game             |
