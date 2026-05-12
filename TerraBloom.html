@@ -175,6 +175,8 @@
         grid-template-columns: 1.05fr 0.95fr;
         gap: 48px;
         align-items: center;
+        justify-items: center;
+        text-align: center;
       }
       .hero h1 {
         font-size: clamp(56px, 8vw, 124px);
@@ -202,13 +204,14 @@
         line-height: 1.45;
         max-width: 520px;
         color: #2a3b32;
-        margin-bottom: 32px;
+        margin: 0 auto 32px;
         font-weight: 500;
       }
       .hero-ctas {
         display: flex;
         gap: 16px;
         align-items: center;
+        justify-content: center;
         flex-wrap: wrap;
       }
       .btn-secondary {
@@ -254,7 +257,7 @@
         width: 100%;
         aspect-ratio: 1/1;
         max-width: 560px;
-        margin-left: auto;
+        margin: 0 auto;
         border: 3px solid var(--bark);
         border-radius: 32px;
         overflow: hidden;
@@ -760,6 +763,8 @@
         gap: 28px;
         margin-bottom: 32px;
         align-items: start;
+        justify-items: center;
+        text-align: center;
       }
       .foot-brand h3 {
         font-family: var(--display);
@@ -771,7 +776,7 @@
       .foot-brand p {
         color: #d8c8a8;
         max-width: 340px;
-        margin-bottom: 18px;
+        margin: 0 auto 18px;
         font-size: 15px;
       }
       footer h5 {
@@ -787,6 +792,7 @@
         list-style: none;
         display: grid;
         gap: 10px;
+        justify-items: center;
       }
       footer ul a {
         text-decoration: none;
@@ -921,7 +927,7 @@
           </div>
         </div>
 
-        <div class="spline-stage">
+        <div class="spline-stage" id="spline">
           <spline-viewer
             url="https://prod.spline.design/E4X2zhkR-E9xKAeK/scene.splinecode"
             style="width: 100%; height: 100%"
