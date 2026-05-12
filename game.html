@@ -164,6 +164,18 @@
         font-family: var(--display);
         font-weight: 800;
         box-shadow: 0 5px 0 var(--bark);
+        transition:
+          transform 0.12s,
+          box-shadow 0.12s;
+      }
+      .back-home:hover {
+        transform: translateY(2px);
+        box-shadow: 0 3px 0 var(--bark);
+        background: #ec8550;
+      }
+      .back-home:active {
+        transform: translateY(6px);
+        box-shadow: 0 0 0 var(--bark);
       }
       @media (max-width: 620px) {
         body {
