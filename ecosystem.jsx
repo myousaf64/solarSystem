@@ -1,299 +1,224 @@
-/* TerraBloom Interactive ecosystem globe + organism cards */
-const { useState, useMemo } = React;
+/* TerraBloom Interactive ecosystem prototype */
+const { useMemo, useState } = React;
 const {
   checkRequirements,
   placeOrToggleOrganism,
   calculateHealth,
   calculateStatus,
 } = window.EcosystemLogic;
+const {
+  ORGANISMS,
+  PLACEMENT_SLOTS,
+  PROGRESSION_ORDER,
+  OBJECTIVES,
+} = window.EcosystemConfig;
 
-const ORGANISMS = [
-  {
-    id: "sun",
-    name: "Sunlight",
-    type: "Abiotic",
-    tier: 0,
-    requires: [],
-    color: "#F5C04A",
-    stroke: "#3A2A1F",
-    desc: "The energy that powers everything. Plants need it to grow.",
-    icon: (s) => (
-      <g>
-        <circle
-          cx="32"
-          cy="32"
-          r="14"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-        />
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => {
-          const r = (a * Math.PI) / 180;
-          return (
-            <line
-              key={i}
-              x1={32 + Math.cos(r) * 20}
-              y1={32 + Math.sin(r) * 20}
-              x2={32 + Math.cos(r) * 28}
-              y2={32 + Math.sin(r) * 28}
-              stroke={s.stroke}
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-          );
-        })}
-      </g>
-    ),
-  },
-  {
-    id: "water",
-    name: "Rain",
-    type: "Abiotic",
-    tier: 0,
-    requires: [],
-    color: "#7DC4E0",
-    stroke: "#3A2A1F",
-    desc: "Without water, no living thing survives. Adds rivers and lakes.",
-    icon: (s) => (
-      <g>
-        <path
-          d="M32 8 C24 22 16 30 16 40 a16 16 0 0 0 32 0 C48 30 40 22 32 8 Z"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-      </g>
-    ),
-  },
-  {
-    id: "grass",
-    name: "Grass",
-    type: "Producer",
-    tier: 1,
-    requires: ["sun", "water"],
-    color: "#7AB648",
-    stroke: "#3A2A1F",
-    desc: "The first life on land. Feeds insects and rabbits.",
-    icon: (s) => (
-      <g>
-        <path
-          d="M16 50 L16 30 M24 50 L24 22 M32 50 L32 18 M40 50 L40 22 M48 50 L48 30"
-          stroke={s.color}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M10 50 L54 50"
-          stroke={s.stroke}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </g>
-    ),
-  },
-  {
-    id: "tree",
-    name: "Trees",
-    type: "Producer",
-    tier: 1,
-    requires: ["sun", "water"],
-    color: "#4F8A35",
-    stroke: "#3A2A1F",
-    desc: "Tall plants that shelter birds and clean the air.",
-    icon: (s) => (
-      <g>
-        <rect
-          x="28"
-          y="36"
-          width="8"
-          height="20"
-          fill="#7B5230"
-          stroke={s.stroke}
-          strokeWidth="3"
-        />
-        <path
-          d="M32 8 L52 36 L42 36 L56 50 L8 50 L22 36 L12 36 Z"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-      </g>
-    ),
-  },
-  {
-    id: "bee",
-    name: "Bees",
-    type: "Primary consumer",
-    tier: 2,
-    requires: ["grass", "tree"],
-    color: "#F5C04A",
-    stroke: "#3A2A1F",
-    desc: "Tiny pollinators. Make flowers bloom.",
-    icon: (s) => (
-      <g>
-        <ellipse
-          cx="32"
-          cy="34"
-          rx="14"
-          ry="10"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-        />
-        <path
-          d="M28 24 L28 44 M34 24 L34 44"
-          stroke={s.stroke}
-          strokeWidth="3"
-        />
-        <ellipse
-          cx="22"
-          cy="26"
-          rx="7"
-          ry="4"
-          fill="#fff"
-          stroke={s.stroke}
-          strokeWidth="2"
-        />
-        <ellipse
-          cx="42"
-          cy="26"
-          rx="7"
-          ry="4"
-          fill="#fff"
-          stroke={s.stroke}
-          strokeWidth="2"
-        />
-      </g>
-    ),
-  },
-  {
-    id: "rabbit",
-    name: "Rabbits",
-    type: "Primary consumer",
-    tier: 2,
-    requires: ["grass"],
-    color: "#E8D5B7",
-    stroke: "#3A2A1F",
-    desc: "Eat grass, multiply quickly. Need predators to stay in balance.",
-    icon: (s) => (
-      <g>
-        <ellipse
-          cx="32"
-          cy="40"
-          rx="14"
-          ry="10"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-        />
-        <circle
-          cx="32"
-          cy="28"
-          r="8"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-        />
-        <ellipse
-          cx="28"
-          cy="18"
-          rx="3"
-          ry="8"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-        />
-        <ellipse
-          cx="36"
-          cy="18"
-          rx="3"
-          ry="8"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-        />
-        <circle cx="30" cy="28" r="1.5" fill={s.stroke} />
-      </g>
-    ),
-  },
-  {
-    id: "bird",
-    name: "Birds",
-    type: "Secondary consumer",
-    tier: 3,
-    requires: ["tree", "bee"],
-    color: "#3E8FB0",
-    stroke: "#3A2A1F",
-    desc: "Eat insects, balance the ecosystem.",
-    icon: (s) => (
-      <g>
-        <path
-          d="M14 36 Q26 20 40 26 L52 22 L46 32 L52 36 Q40 50 26 46 Z"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-        <circle cx="44" cy="28" r="1.5" fill={s.stroke} />
-      </g>
-    ),
-  },
-  {
-    id: "fox",
-    name: "Foxes",
-    type: "Secondary consumer",
-    tier: 3,
-    requires: ["rabbit"],
-    color: "#E07A3E",
-    stroke: "#3A2A1F",
-    desc: "Eat rabbits, keep their numbers in check.",
-    icon: (s) => (
-      <g>
-        <path
-          d="M16 44 L24 24 L30 32 L34 32 L40 24 L48 44 Z"
-          fill={s.color}
-          stroke={s.stroke}
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-        <circle cx="26" cy="36" r="1.5" fill={s.stroke} />
-        <circle cx="38" cy="36" r="1.5" fill={s.stroke} />
-      </g>
-    ),
-  },
-];
+const TYPE_ORDER = ["Abiotic", "Producer", "Primary consumer", "Secondary consumer"];
+const SUN_RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 
-const PLACEMENT_SLOTS = [
-  { id: "sun", x: 78, y: 18, size: 14 },
-  { id: "water", x: 18, y: 30, size: 13 },
-  { id: "grass", x: 30, y: 72, size: 12 },
-  { id: "tree", x: 60, y: 68, size: 14 },
-  { id: "bee", x: 48, y: 40, size: 9 },
-  { id: "rabbit", x: 72, y: 78, size: 11 },
-  { id: "bird", x: 42, y: 24, size: 10 },
-  { id: "fox", x: 22, y: 60, size: 12 },
-];
+function formatNaturalList(items) {
+  if (items.length <= 1) {
+    return items[0] || "";
+  }
+  if (items.length === 2) {
+    return `${items[0]} and ${items[1]}`;
+  }
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+function OrgIcon({ id, className }) {
+  switch (id) {
+    case "sun":
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <circle cx="32" cy="32" r="14" fill="#F5C04A" stroke="#3A2A1F" strokeWidth="3" />
+          {SUN_RAY_ANGLES.map((angle) => {
+            const r = (angle * Math.PI) / 180;
+            return (
+              <line
+                key={angle}
+                x1={32 + Math.cos(r) * 20}
+                y1={32 + Math.sin(r) * 20}
+                x2={32 + Math.cos(r) * 28}
+                y2={32 + Math.sin(r) * 28}
+                stroke="#3A2A1F"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            );
+          })}
+        </svg>
+      );
+    case "water":
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <path
+            d="M32 8 C24 22 16 30 16 40 a16 16 0 0 0 32 0 C48 30 40 22 32 8 Z"
+            fill="#7DC4E0"
+            stroke="#3A2A1F"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "grass":
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <path
+            d="M16 50 L16 30 M24 50 L24 22 M32 50 L32 18 M40 50 L40 22 M48 50 L48 30"
+            stroke="#7AB648"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path d="M10 50 L54 50" stroke="#3A2A1F" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case "tree":
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <rect x="28" y="36" width="8" height="20" fill="#7B5230" stroke="#3A2A1F" strokeWidth="3" />
+          <path
+            d="M32 8 L52 36 L42 36 L56 50 L8 50 L22 36 L12 36 Z"
+            fill="#4F8A35"
+            stroke="#3A2A1F"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "bee":
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <ellipse cx="32" cy="34" rx="14" ry="10" fill="#F5C04A" stroke="#3A2A1F" strokeWidth="3" />
+          <path d="M28 24 L28 44 M34 24 L34 44" stroke="#3A2A1F" strokeWidth="3" />
+          <ellipse cx="22" cy="26" rx="7" ry="4" fill="#fff" stroke="#3A2A1F" strokeWidth="2" />
+          <ellipse cx="42" cy="26" rx="7" ry="4" fill="#fff" stroke="#3A2A1F" strokeWidth="2" />
+        </svg>
+      );
+    case "rabbit":
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <ellipse cx="32" cy="40" rx="14" ry="10" fill="#E8D5B7" stroke="#3A2A1F" strokeWidth="3" />
+          <circle cx="32" cy="28" r="8" fill="#E8D5B7" stroke="#3A2A1F" strokeWidth="3" />
+          <ellipse cx="28" cy="18" rx="3" ry="8" fill="#E8D5B7" stroke="#3A2A1F" strokeWidth="3" />
+          <ellipse cx="36" cy="18" rx="3" ry="8" fill="#E8D5B7" stroke="#3A2A1F" strokeWidth="3" />
+        </svg>
+      );
+    case "bird":
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <path
+            d="M14 36 Q26 20 40 26 L52 22 L46 32 L52 36 Q40 50 26 46 Z"
+            fill="#3E8FB0"
+            stroke="#3A2A1F"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <circle cx="44" cy="28" r="1.5" fill="#3A2A1F" />
+        </svg>
+      );
+    case "fox":
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <path
+            d="M16 44 L24 24 L30 32 L34 32 L40 24 L48 44 Z"
+            fill="#E07A3E"
+            stroke="#3A2A1F"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <circle cx="26" cy="36" r="1.5" fill="#3A2A1F" />
+          <circle cx="38" cy="36" r="1.5" fill="#3A2A1F" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
 
 function App() {
   const [placed, setPlaced] = useState(new Set());
   const [warning, setWarning] = useState(null);
   const [pulseId, setPulseId] = useState(null);
+  const [eventFeedback, setEventFeedback] = useState("Start with Sunlight and Rain to wake up Earth.");
+  const [whyMatters, setWhyMatters] = useState(
+    "Ecosystems need both non-living factors and living organisms to stay healthy.",
+  );
 
-  const health = useMemo(() => {
-    return calculateHealth(placed.size, ORGANISMS.length);
+  const organismById = useMemo(
+    () => ORGANISMS.reduce((acc, item) => ({ ...acc, [item.id]: item }), {}),
+    [],
+  );
+
+  const unlocksById = useMemo(() => {
+    const map = {};
+    for (const organism of ORGANISMS) {
+      map[organism.id] = [];
+    }
+    for (const organism of ORGANISMS) {
+      for (const req of organism.requires) {
+        map[req].push(organism.name);
+      }
+    }
+    return map;
+  }, []);
+
+  const health = useMemo(() => calculateHealth(placed.size, ORGANISMS.length), [placed]);
+  const status = useMemo(() => calculateStatus(placed.size), [placed]);
+
+  const progressionIndex = useMemo(() => {
+    let count = 0;
+    for (const id of PROGRESSION_ORDER) {
+      if (!placed.has(id)) {
+        break;
+      }
+      count += 1;
+    }
+    return count;
   }, [placed]);
 
-  const status = useMemo(() => {
-    return calculateStatus(placed.size);
-  }, [placed]);
+  const objective = useMemo(() => {
+    if (placed.size === ORGANISMS.length) {
+      return OBJECTIVES.complete;
+    }
+    const nextId = PROGRESSION_ORDER.find((id) => !placed.has(id));
+    if (!nextId) {
+      return OBJECTIVES.complete;
+    }
+    const nextOrganism = organismById[nextId];
+    const missing = nextOrganism.requires.filter((req) => !placed.has(req));
+    if (missing.length === 0) {
+      return `Objective: add ${nextOrganism.name} next.`;
+    }
+    const missingNames = formatNaturalList(missing.map((id) => organismById[id].name));
+    return `Objective: unlock ${nextOrganism.name} by placing ${missingNames}.`;
+  }, [placed, organismById]);
+
+  const groupedOrganisms = useMemo(() => {
+    return TYPE_ORDER.map((type) => ({
+      type,
+      items: ORGANISMS.filter((item) => item.type === type),
+    })).filter((group) => group.items.length > 0);
+  }, []);
 
   function place(id) {
+    const wasPlaced = placed.has(id);
     const result = placeOrToggleOrganism(id, placed, ORGANISMS);
     setPlaced(result.nextPlaced);
     setWarning(result.warning);
     setPulseId(result.pulseId);
+
+    if (result.warning) {
+      setEventFeedback(result.warning);
+      setWhyMatters("Order matters in ecosystems. Some organisms cannot survive without prerequisites.");
+    } else if (wasPlaced) {
+      setEventFeedback(`${organismById[id].name} removed. Dependent species may decline.`);
+      setWhyMatters("When one species disappears, connected species can also collapse.");
+    } else {
+      setEventFeedback(`Great choice! ${organismById[id].chainReaction}`);
+      setWhyMatters(organismById[id].why);
+    }
+
     if (result.pulseTimeoutMs !== null) {
       setTimeout(() => setPulseId(null), result.pulseTimeoutMs);
     }
@@ -305,9 +230,11 @@ function App() {
   function reset() {
     setPlaced(new Set());
     setWarning(null);
+    setPulseId(null);
+    setEventFeedback("Planet reset. Start again with Sunlight and Rain.");
+    setWhyMatters("Strong ecosystems grow step by step from basic needs.");
   }
 
-  // earth coloring
   const greenness = placed.size / ORGANISMS.length;
   const earthBg = `radial-gradient(circle at 30% 28%,
     ${greenness > 0.1 ? "#E5F0CF" : "#F0DBA8"} 0%,
@@ -316,46 +243,76 @@ function App() {
     ${greenness > 0.6 ? "#4F8A35" : "#A26538"} 75%,
     ${greenness > 0.8 ? "#2C5A22" : "#7B4F2A"} 100%)`;
 
+  const waterReady = placed.has("water");
+  const plantsReady = placed.has("grass") && placed.has("tree");
+  const balanceReady = placed.has("bird") && placed.has("fox");
+
   return (
-    <div style={appStyles.wrap}>
-      {/* Globe stage */}
-      <div style={appStyles.stage}>
-        <div style={appStyles.stageInner}>
-          <div style={{ ...appStyles.earthBall, background: earthBg }}>
-            {/* placed organisms */}
+    <div className="tb-shell" aria-label="TerraBloom ecosystem prototype">
+      <section className="tb-hud" aria-label="Game status">
+        <div className="tb-health-card">
+          <div className="tb-health-header">
+            <span>Ecosystem health</span>
+            <span style={{ color: status.color }}>{status.label}</span>
+          </div>
+          <div className="tb-meter-track" aria-hidden="true">
+            <div className="tb-meter-fill" style={{ width: `${health}%` }} />
+          </div>
+          <div className="tb-health-footer">
+            <span>
+              <b>{placed.size}</b> / {ORGANISMS.length} linked
+            </span>
+            <button type="button" className="tb-reset" onClick={reset} aria-label="Reset ecosystem">
+              Reset planet ↻
+            </button>
+          </div>
+        </div>
+        <div className="tb-progress" aria-label="Unlock progression">
+          {PROGRESSION_ORDER.map((id, index) => {
+            const item = organismById[id];
+            const isPlaced = placed.has(id);
+            const isCurrent = index === progressionIndex && !isPlaced;
+            return (
+              <div key={id} className="tb-step-wrap">
+                <div className={`tb-step ${isPlaced ? "is-done" : ""} ${isCurrent ? "is-current" : ""}`}>
+                  {index + 1}
+                </div>
+                <span>{item.name}</span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="tb-main-grid">
+        <article className="tb-planet-panel" aria-label="Planet stage">
+          <h2>Grassland world</h2>
+          <p>Watch Earth shift from barren to blooming as species connect.</p>
+
+          <div className="tb-earth" style={{ background: earthBg }}>
             {[...placed].map((id) => {
-              const slot = PLACEMENT_SLOTS.find((s) => s.id === id);
-              const o = ORGANISMS.find((x) => x.id === id);
-              if (!slot) return null;
+              const slot = PLACEMENT_SLOTS.find((item) => item.id === id);
+              if (!slot) {
+                return null;
+              }
               return (
                 <div
                   key={id}
+                  className="tb-placed"
                   style={{
-                    position: "absolute",
                     left: `${slot.x}%`,
                     top: `${slot.y}%`,
                     width: `${slot.size}%`,
-                    transform: "translate(-50%,-50%)",
-                    animation: "pop 0.5s cubic-bezier(.34,1.56,.64,1)",
+                    animation: "tb-pop .5s cubic-bezier(.34,1.56,.64,1)",
                   }}
                 >
-                  <svg
-                    viewBox="0 0 64 64"
-                    style={{
-                      width: "100%",
-                      height: "auto",
-                      filter: "drop-shadow(0 2px 0 rgba(0,0,0,.25))",
-                    }}
-                  >
-                    {o.icon({ color: o.color, stroke: o.stroke })}
-                  </svg>
+                  <OrgIcon id={id} className="tb-icon" />
                 </div>
               );
             })}
 
-            {/* dry cracks when barren */}
             {placed.size === 0 && (
-              <svg viewBox="0 0 200 200" style={appStyles.cracks}>
+              <svg viewBox="0 0 200 200" className="tb-cracks" aria-hidden="true">
                 <path
                   d="M40 80 L70 90 L80 110 L100 100 M120 60 L140 90 L130 120 L160 130 M60 140 L90 150 L100 170"
                   stroke="#7B4F2A"
@@ -366,306 +323,385 @@ function App() {
                 />
               </svg>
             )}
-          </div>
 
-          {/* health meter */}
-          <div style={appStyles.meter}>
-            <div style={appStyles.meterLabel}>
-              <span>Ecosystem health</span>
-              <span style={{ color: status.color, fontWeight: 800 }}>
-                {status.label}
-              </span>
-            </div>
-            <div style={appStyles.meterTrack}>
-              <div
-                style={{
-                  width: `${health}%`,
-                  height: "100%",
-                  background: `linear-gradient(90deg, #E07A3E, #F5C04A 50%, #7AB648 100%)`,
-                  borderRadius: "999px",
-                  transition: "width .5s ease",
-                }}
-              />
-            </div>
-            <div style={appStyles.meterStats}>
-              <span>
-                <b>{placed.size}</b>/{ORGANISMS.length} placed
-              </span>
-              <button onClick={reset} style={appStyles.resetBtn}>
-                Reset planet ↻
-              </button>
+            <div className="tb-overlays">
+              <span className={`tb-overlay ${waterReady ? "on" : ""}`}>💧 Water cycle</span>
+              <span className={`tb-overlay ${plantsReady ? "on" : ""}`}>🌿 Plant cover</span>
+              <span className={`tb-overlay ${balanceReady ? "on" : ""}`}>🦊 Predator balance</span>
             </div>
           </div>
 
-          {warning && <div style={appStyles.warning}>⚠ {warning}</div>}
-        </div>
-      </div>
+          {warning && (
+            <div className="tb-warning" role="status" aria-live="polite">
+              ⚠ {warning}
+            </div>
+          )}
+        </article>
 
-      {/* Cards */}
-      <div style={appStyles.cardsCol}>
-        <div style={appStyles.cardsHeader}>
-          <span
-            style={{
-              fontFamily: "Bricolage Grotesque",
-              fontWeight: 800,
-              fontSize: 20,
-              color: "#214332",
-            }}
-          >
-            Drop something on Earth
-          </span>
-          <span style={{ fontSize: 14, color: "#3a4a3f" }}>Tap a card →</span>
+        <aside className="tb-cards-panel" aria-label="Organism cards">
+          <h2>Add organisms</h2>
+          <p>Place cards in order to keep your ecosystem alive.</p>
+
+          {groupedOrganisms.map((group) => (
+            <div key={group.type} className="tb-group">
+              <h3>{group.type}</h3>
+              <div className="tb-cards-grid">
+                {group.items.map((item) => {
+                  const isPlaced = placed.has(item.id);
+                  const allowed = checkRequirements(item.id, placed, ORGANISMS);
+                  const requirements = item.requires.length
+                    ? item.requires.map((id) => organismById[id].name).join(" + ")
+                    : "None";
+                  const unlocks = unlocksById[item.id].length ? unlocksById[item.id].join(", ") : "None";
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`tb-card ${isPlaced ? "placed" : ""} ${!isPlaced && !allowed ? "locked" : ""} ${pulseId === item.id + "-shake" ? "shake" : ""}`}
+                      onClick={() => place(item.id)}
+                      aria-label={`${item.name} card. ${isPlaced ? "Placed" : "Not placed"}. Needs ${requirements}. Unlocks ${unlocks}.`}
+                    >
+                      <span className="tb-card-icon">
+                        <OrgIcon id={item.id} className="tb-icon" />
+                      </span>
+                      <span className="tb-card-main">
+                        <span className="tb-card-title">{item.name}</span>
+                        <span className="tb-card-desc">{item.desc}</span>
+                        <span className="tb-card-meta">Needs: {requirements}</span>
+                        <span className="tb-card-meta">Unlocks: {unlocks}</span>
+                      </span>
+                      <span className="tb-check" aria-hidden="true">
+                        {isPlaced ? "✓" : "+"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </aside>
+      </section>
+
+      <section className="tb-learning" aria-label="Learning panel">
+        <div className="tb-learning-card">
+          <h3>Current objective</h3>
+          <p>{objective || OBJECTIVES.start}</p>
         </div>
-        <div style={appStyles.cards}>
-          {ORGANISMS.map((o) => {
-            const isPlaced = placed.has(o.id);
-            const ok = checkRequirements(o.id, placed, ORGANISMS);
-            const shaking = pulseId === o.id + "-shake";
-            return (
-              <button
-                key={o.id}
-                onClick={() => place(o.id)}
-                style={{
-                  ...appStyles.card,
-                  background: isPlaced ? o.color : "#fff",
-                  opacity: !isPlaced && !ok ? 0.55 : 1,
-                  transform: isPlaced ? "translateY(0)" : "translateY(0)",
-                  animation: shaking ? "shake 0.4s" : "none",
-                  boxShadow: isPlaced ? "0 3px 0 #3A2A1F" : "0 6px 0 #3A2A1F",
-                }}
-              >
-                <div
-                  style={{
-                    ...appStyles.cardIcon,
-                    background: isPlaced ? "#fff" : o.color,
-                  }}
-                >
-                  <svg viewBox="0 0 64 64" width="100%" height="100%">
-                    {o.icon({
-                      color: isPlaced ? o.color : "#fff",
-                      stroke: "#3A2A1F",
-                    })}
-                  </svg>
-                </div>
-                <div style={{ textAlign: "left", flex: 1, minWidth: 0 }}>
-                  <div
-                    style={{
-                      fontFamily: "Bricolage Grotesque",
-                      fontWeight: 800,
-                      fontSize: 16,
-                      color: isPlaced ? "#fff" : "#214332",
-                      lineHeight: 1.1,
-                    }}
-                  >
-                    {o.name}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      color: isPlaced ? "rgba(255,255,255,.85)" : "#7B6A4F",
-                      marginTop: 3,
-                      textTransform: "uppercase",
-                      letterSpacing: ".06em",
-                    }}
-                  >
-                    {o.type}
-                  </div>
-                </div>
-                <div
-                  style={{
-                    width: 24,
-                    height: 24,
-                    borderRadius: "50%",
-                    border: "2px solid #3A2A1F",
-                    background: isPlaced ? "#fff" : "transparent",
-                    color: "#3A2A1F",
-                    display: "grid",
-                    placeItems: "center",
-                    fontWeight: 800,
-                    fontSize: 14,
-                    flexShrink: 0,
-                  }}
-                >
-                  {isPlaced ? "✓" : "+"}
-                </div>
-              </button>
-            );
-          })}
+        <div className="tb-learning-card">
+          <h3>Chain reaction</h3>
+          <p>{eventFeedback}</p>
         </div>
-        <p
-          style={{
-            fontSize: 13,
-            color: "#7B6A4F",
-            marginTop: 14,
-            lineHeight: 1.5,
-          }}
-        >
-          Hint: start with the abiotic foundations (sun, rain) plants come next,
-          then animals.
-        </p>
+        <div className="tb-learning-card">
+          <h3>Why this matters</h3>
+          <p>{whyMatters}</p>
+        </div>
+      </section>
+
+      <div className="tb-live" role="status" aria-live="polite" aria-atomic="true">
+        {eventFeedback}
       </div>
 
       <style>{`
-        @keyframes pop {
-          0% { transform: translate(-50%,-50%) scale(0); }
-          70% { transform: translate(-50%,-50%) scale(1.2); }
-          100% { transform: translate(-50%,-50%) scale(1); }
+        .tb-shell {
+          display: grid;
+          gap: 18px;
+          color: #1b1b17;
         }
-        @keyframes shake {
-          0%,100% { transform: translateX(0); }
-          25% { transform: translateX(-6px); }
-          75% { transform: translateX(6px); }
+        .tb-hud {
+          display: grid;
+          grid-template-columns: 1.1fr .9fr;
+          gap: 14px;
+        }
+        .tb-health-card, .tb-progress, .tb-planet-panel, .tb-cards-panel, .tb-learning-card {
+          background: #fff;
+          border: 2px solid #3A2A1F;
+          border-radius: 20px;
+          box-shadow: 0 8px 0 #3A2A1F;
+        }
+        .tb-health-card {
+          padding: 14px;
+        }
+        .tb-health-header {
+          display: flex;
+          justify-content: space-between;
+          font-family: "Bricolage Grotesque";
+          font-weight: 800;
+          font-size: 13px;
+          text-transform: uppercase;
+          letter-spacing: .04em;
+          margin-bottom: 8px;
+        }
+        .tb-meter-track {
+          height: 14px;
+          border: 2px solid #3A2A1F;
+          border-radius: 999px;
+          background: #f5edd8;
+          overflow: hidden;
+        }
+        .tb-meter-fill {
+          height: 100%;
+          background: linear-gradient(90deg, #E07A3E, #F5C04A 50%, #7AB648 100%);
+          transition: width .4s ease;
+        }
+        .tb-health-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 10px;
+          font-size: 14px;
+        }
+        .tb-reset {
+          border: 2px solid #3A2A1F;
+          border-radius: 999px;
+          padding: 6px 12px;
+          background: #f5edd8;
+          font-family: "Bricolage Grotesque";
+          font-weight: 700;
+          cursor: pointer;
+        }
+        .tb-progress {
+          padding: 12px;
+          display: grid;
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+          gap: 6px;
+          align-items: start;
+        }
+        .tb-step-wrap {
+          display: grid;
+          justify-items: center;
+          gap: 4px;
+          text-align: center;
+          font-size: 10px;
+          font-weight: 700;
+          color: #3a4a3f;
+        }
+        .tb-step {
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          border: 2px solid #3A2A1F;
+          background: #fff;
+          display: grid;
+          place-items: center;
+          font-weight: 800;
+        }
+        .tb-step.is-done { background: #7AB648; color: #fff; }
+        .tb-step.is-current { background: #F5C04A; }
+
+        .tb-main-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        .tb-planet-panel,
+        .tb-cards-panel {
+          padding: 18px;
+        }
+        .tb-planet-panel h2,
+        .tb-cards-panel h2 {
+          font-family: "Bricolage Grotesque";
+          color: #214332;
+          margin-bottom: 4px;
+        }
+        .tb-planet-panel p,
+        .tb-cards-panel p {
+          font-size: 14px;
+          color: #3a4a3f;
+          margin-bottom: 12px;
+        }
+
+        .tb-earth {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 1/1;
+          border-radius: 50%;
+          border: 3px solid #3A2A1F;
+          overflow: hidden;
+          box-shadow: inset -22px -28px 60px rgba(0,0,0,.35), inset 18px 22px 40px rgba(255,255,255,.18);
+          transition: background .6s ease;
+        }
+        .tb-placed {
+          position: absolute;
+          transform: translate(-50%, -50%);
+          filter: drop-shadow(0 2px 0 rgba(0,0,0,.25));
+        }
+        .tb-icon { width: 100%; height: auto; }
+        .tb-cracks {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
+        .tb-overlays {
+          position: absolute;
+          left: 10px;
+          right: 10px;
+          bottom: 12px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          justify-content: center;
+        }
+        .tb-overlay {
+          border-radius: 999px;
+          border: 2px solid #3A2A1F;
+          background: rgba(255,255,255,.82);
+          padding: 4px 10px;
+          font-size: 11px;
+          font-weight: 700;
+          opacity: .45;
+        }
+        .tb-overlay.on { opacity: 1; background: #F5EDD8; }
+        .tb-warning {
+          margin-top: 10px;
+          background: #E07A3E;
+          color: #fff;
+          border: 2px solid #3A2A1F;
+          border-radius: 999px;
+          padding: 8px 12px;
+          font-size: 13px;
+          font-weight: 700;
+          text-align: center;
+        }
+
+        .tb-group + .tb-group { margin-top: 12px; }
+        .tb-group h3 {
+          font-family: "Bricolage Grotesque";
+          font-size: 14px;
+          color: #214332;
+          text-transform: uppercase;
+          letter-spacing: .08em;
+          margin-bottom: 8px;
+        }
+        .tb-cards-grid {
+          display: grid;
+          gap: 8px;
+        }
+        .tb-card {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 42px 1fr 22px;
+          align-items: start;
+          gap: 10px;
+          border: 2px solid #3A2A1F;
+          border-radius: 14px;
+          background: #fff;
+          padding: 10px;
+          text-align: left;
+          cursor: pointer;
+          font-family: inherit;
+          transition: transform .12s, box-shadow .12s, opacity .12s;
+          box-shadow: 0 4px 0 #3A2A1F;
+        }
+        .tb-card:hover { transform: translateY(-1px); }
+        .tb-card:focus-visible,
+        .tb-reset:focus-visible {
+          outline: 3px solid #7DC4E0;
+          outline-offset: 2px;
+        }
+        .tb-card.placed { background: #e7f2d2; }
+        .tb-card.locked { opacity: .75; }
+        .tb-card-icon {
+          width: 42px;
+          height: 42px;
+          border: 2px solid #3A2A1F;
+          border-radius: 10px;
+          padding: 5px;
+          display: grid;
+          place-items: center;
+          background: #f5edd8;
+        }
+        .tb-card-main { display: grid; gap: 3px; min-width: 0; }
+        .tb-card-title {
+          font-family: "Bricolage Grotesque";
+          color: #214332;
+          font-weight: 800;
+          font-size: 15px;
+          line-height: 1.15;
+        }
+        .tb-card-desc {
+          color: #3a4a3f;
+          font-size: 12px;
+          line-height: 1.25;
+        }
+        .tb-card-meta {
+          color: #7b6a4f;
+          font-size: 11px;
+          line-height: 1.25;
+          font-weight: 700;
+        }
+        .tb-check {
+          width: 22px;
+          height: 22px;
+          border: 2px solid #3A2A1F;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          font-weight: 800;
+          font-size: 12px;
+        }
+
+        .tb-learning {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+        }
+        .tb-learning-card {
+          padding: 14px;
+        }
+        .tb-learning-card h3 {
+          font-family: "Bricolage Grotesque";
+          font-size: 15px;
+          color: #214332;
+          margin-bottom: 6px;
+        }
+        .tb-learning-card p {
+          font-size: 13px;
+          color: #3a4a3f;
+          line-height: 1.4;
+        }
+
+        .tb-live {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          padding: 0;
+          border: 0;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+        }
+
+        @keyframes tb-pop {
+          0% { transform: translate(-50%, -50%) scale(0); }
+          70% { transform: translate(-50%, -50%) scale(1.2); }
+          100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        @keyframes tb-shake {
+          0%, 100% { transform: translateX(0); }
+          25% { transform: translateX(-5px); }
+          75% { transform: translateX(5px); }
+        }
+        .tb-card.shake { animation: tb-shake .4s; }
+
+        @media (max-width: 1100px) {
+          .tb-hud,
+          .tb-main-grid,
+          .tb-learning {
+            grid-template-columns: 1fr;
+          }
+          .tb-progress {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
         }
       `}</style>
     </div>
   );
 }
 
-const appStyles = {
-  wrap: {
-    display: "grid",
-    gridTemplateColumns: "1.1fr 0.9fr",
-    gap: 40,
-    alignItems: "start",
-  },
-  stage: {
-    background: "#fff",
-    border: "2px solid #3A2A1F",
-    borderRadius: 32,
-    padding: 32,
-    boxShadow: "0 10px 0 #3A2A1F",
-    position: "relative",
-  },
-  stageInner: { position: "relative" },
-  earthBall: {
-    position: "relative",
-    width: "100%",
-    aspectRatio: "1/1",
-    borderRadius: "50%",
-    border: "3px solid #3A2A1F",
-    boxShadow:
-      "inset -22px -28px 60px rgba(0,0,0,.35), inset 18px 22px 40px rgba(255,255,255,.18)",
-    overflow: "hidden",
-    transition: "background .6s ease",
-  },
-  cracks: { position: "absolute", inset: 0, width: "100%", height: "100%" },
-  meter: {
-    marginTop: 24,
-    padding: "18px 20px",
-    background: "#F5EDD8",
-    border: "2px solid #3A2A1F",
-    borderRadius: 20,
-  },
-  meterLabel: {
-    display: "flex",
-    justifyContent: "space-between",
-    fontFamily: "Bricolage Grotesque",
-    fontWeight: 700,
-    fontSize: 14,
-    color: "#214332",
-    marginBottom: 8,
-    letterSpacing: "0.04em",
-    textTransform: "uppercase",
-  },
-  meterTrack: {
-    width: "100%",
-    height: 14,
-    background: "#fff",
-    border: "2px solid #3A2A1F",
-    borderRadius: 999,
-    overflow: "hidden",
-  },
-  meterStats: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: 10,
-    fontSize: 14,
-    color: "#3a4a3f",
-  },
-  resetBtn: {
-    background: "transparent",
-    border: "2px solid #3A2A1F",
-    borderRadius: 999,
-    padding: "4px 12px",
-    fontFamily: "Bricolage Grotesque",
-    fontWeight: 700,
-    fontSize: 13,
-    cursor: "pointer",
-    color: "#214332",
-  },
-  warning: {
-    position: "absolute",
-    left: "50%",
-    top: 16,
-    transform: "translateX(-50%)",
-    background: "#E07A3E",
-    color: "#fff",
-    border: "2px solid #3A2A1F",
-    borderRadius: 999,
-    padding: "8px 18px",
-    fontFamily: "Bricolage Grotesque",
-    fontWeight: 700,
-    fontSize: 14,
-    boxShadow: "0 4px 0 #3A2A1F",
-    whiteSpace: "nowrap",
-    animation: "pop 0.4s cubic-bezier(.34,1.56,.64,1)",
-  },
-  cardsCol: {},
-  cardsHeader: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "baseline",
-    marginBottom: 14,
-    paddingBottom: 14,
-    borderBottom: "2px dashed rgba(58,42,31,.25)",
-  },
-  cards: {
-    display: "grid",
-    gridTemplateColumns: "1fr 1fr",
-    gap: 12,
-  },
-  card: {
-    display: "flex",
-    alignItems: "center",
-    gap: 12,
-    padding: "12px 14px",
-    border: "2px solid #3A2A1F",
-    borderRadius: 18,
-    cursor: "pointer",
-    textAlign: "left",
-    transition: "background .2s, opacity .2s, box-shadow .15s, transform .15s",
-    fontFamily: "Nunito",
-    appearance: "none",
-    WebkitAppearance: "none",
-    MozAppearance: "none",
-  },
-  cardIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    border: "2px solid #3A2A1F",
-    display: "grid",
-    placeItems: "center",
-    flexShrink: 0,
-    padding: 6,
-  },
-};
-
-const root = ReactDOM.createRoot(document.getElementById("eco-app"));
-root.render(<App />);
-
-// responsive: stack at narrow widths
-const mq = window.matchMedia("(max-width: 860px)");
-function applyMq() {
-  const w = document.querySelector("#eco-app > div");
-  if (!w) return;
-  if (mq.matches) {
-    w.style.gridTemplateColumns = "1fr";
-  } else {
-    w.style.gridTemplateColumns = "1.1fr 0.9fr";
-  }
+const rootNode = document.getElementById("eco-app");
+if (rootNode) {
+  const root = ReactDOM.createRoot(rootNode);
+  root.render(<App />);
 }
-setTimeout(applyMq, 200);
-mq.addEventListener("change", applyMq);

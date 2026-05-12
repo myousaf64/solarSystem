@@ -65,7 +65,7 @@ test("placeOrToggleOrganism places valid organism and sets bounce pulse", () => 
 test("placeOrToggleOrganism warns when prerequisites are missing", () => {
   const result = placeOrToggleOrganism("grass", new Set(["sun"]), organisms);
   assert.deepEqual([...result.nextPlaced], ["sun"]);
-  assert.equal(result.warning, "Grass need Rain first!");
+  assert.equal(result.warning, "Grass needs Rain first!");
   assert.equal(result.pulseId, "grass-shake");
   assert.equal(result.pulseTimeoutMs, 500);
   assert.equal(result.warningTimeoutMs, 2400);
