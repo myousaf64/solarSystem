@@ -1,11 +1,10 @@
 <!-- sqp_06865e29aed01158d2e5858c9c7341f668efdd8d -->
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TerraBloom Game</title>
+    <title>TerraBloom Game Prototype</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,13 +18,16 @@
         --bark: #3a2a1f;
         --orange: #e07a3e;
         --sun: #f5c04a;
+        --sky: #7dc4e0;
         --ink: #1b1b17;
         --display: "Bricolage Grotesque", system-ui, sans-serif;
         --body: "Nunito", system-ui, sans-serif;
       }
+
       * {
         box-sizing: border-box;
       }
+
       html,
       body {
         margin: 0;
@@ -34,22 +36,16 @@
         color: var(--ink);
         font-family: var(--body);
       }
-      body {
-        min-height: 100svh;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-      }
+
       nav.top {
-        position: fixed;
-        top: 12px;
-        left: 12px;
-        right: 12px;
-        z-index: 50;
+        position: sticky;
+        top: 0;
+        z-index: 30;
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 12px 16px;
+        margin: 12px;
         background: rgba(245, 237, 216, 0.92);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
@@ -57,6 +53,7 @@
         border-radius: 20px;
         box-shadow: 0 6px 18px rgba(27, 27, 23, 0.12);
       }
+
       .brand {
         display: flex;
         align-items: center;
@@ -72,6 +69,7 @@
         box-shadow: 0 4px 0 var(--forest);
         text-decoration: none;
       }
+
       .brand .mark {
         width: 22px;
         height: 22px;
@@ -84,121 +82,110 @@
         );
         box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.15);
       }
-      .play-cta {
-        display: inline-flex;
+
+      .top-links {
+        display: flex;
         align-items: center;
-        gap: 12px;
-        background: var(--orange);
-        color: #fff;
+        gap: 10px;
+      }
+
+      .pill-link {
+        text-decoration: none;
         border: 2px solid var(--bark);
         border-radius: 999px;
-        padding: 10px 16px 10px 20px;
         font-family: var(--display);
         font-weight: 800;
-        font-size: 15px;
-        box-shadow: 0 5px 0 var(--bark);
-        transition:
-          transform 0.12s,
-          box-shadow 0.12s;
-        text-decoration: none;
-      }
-      .play-cta:hover {
-        transform: translateY(2px);
-        box-shadow: 0 3px 0 var(--bark);
-        background: #ec8550;
-      }
-      .play-cta:active {
-        transform: translateY(6px);
-        box-shadow: 0 0 0 var(--bark);
-      }
-      .play-cta .triangle {
-        width: 0;
-        height: 0;
-        border-left: 12px solid #fff;
-        border-top: 8px solid transparent;
-        border-bottom: 8px solid transparent;
-        margin-left: 2px;
-      }
-      main {
-        width: min(720px, 100%);
-        background: rgba(255, 255, 255, 0.6);
-        border: 2px solid var(--forest);
-        border-radius: 28px;
-        box-shadow: 0 10px 0 var(--forest);
-        padding: 40px 28px;
-        text-align: center;
-      }
-      h1 {
-        margin: 0 0 12px;
-        font-family: var(--display);
-        font-size: clamp(40px, 6vw, 72px);
-        color: var(--forest);
-        line-height: 1;
-      }
-      p {
-        margin: 0;
-        font-size: 18px;
-        line-height: 1.6;
-        max-width: 44ch;
-        margin-inline: auto;
-      }
-      .badge {
-        display: inline-block;
-        margin-bottom: 18px;
+        font-size: 13px;
         padding: 8px 14px;
-        border: 2px solid var(--bark);
-        border-radius: 999px;
-        background: var(--sun);
-        font-family: var(--display);
-        font-weight: 800;
       }
-      .back-home {
-        display: inline-flex;
-        margin-top: 28px;
-        padding: 12px 18px;
-        border: 2px solid var(--bark);
-        border-radius: 999px;
+
+      .pill-link.secondary {
+        background: transparent;
+        color: var(--forest);
+      }
+
+      .pill-link.primary {
         background: var(--orange);
         color: #fff;
-        text-decoration: none;
+        box-shadow: 0 4px 0 var(--bark);
+      }
+
+      main {
+        width: min(1240px, calc(100% - 24px));
+        margin: 12px auto 36px;
+        padding: 8px 0 0;
+      }
+
+      .hero-card {
+        background: #fff;
+        border: 2px solid var(--bark);
+        border-radius: 26px;
+        box-shadow: 0 10px 0 var(--bark);
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+
+      .eyebrow {
         font-family: var(--display);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--forest);
         font-weight: 800;
-        box-shadow: 0 5px 0 var(--bark);
-        transition:
-          transform 0.12s,
-          box-shadow 0.12s;
       }
-      .back-home:hover {
-        transform: translateY(2px);
-        box-shadow: 0 3px 0 var(--bark);
-        background: #ec8550;
+
+      h1 {
+        margin: 8px 0 8px;
+        font-family: var(--display);
+        font-size: clamp(30px, 4vw, 56px);
+        line-height: 1;
+        color: var(--forest);
       }
-      .back-home:active {
-        transform: translateY(6px);
-        box-shadow: 0 0 0 var(--bark);
+
+      .hero-card p {
+        margin: 0;
+        max-width: 72ch;
+        color: #31463b;
+        line-height: 1.5;
+        font-size: 16px;
       }
-      @media (max-width: 620px) {
-        body {
-          padding: 16px;
-        }
+
+      #eco-app {
+        margin-top: 8px;
+      }
+
+      @media (max-width: 720px) {
         nav.top {
-          top: 8px;
-          left: 8px;
-          right: 8px;
-          padding: 12px 14px;
-          border-radius: 20px;
+          margin: 8px;
+          padding: 10px 12px;
         }
+
         .brand {
           font-size: 15px;
           padding: 7px 12px 7px 9px;
         }
+
         .brand .mark {
           width: 20px;
           height: 20px;
         }
-        .play-cta {
-          padding: 10px 14px;
-          font-size: 14px;
+
+        .pill-link {
+          font-size: 12px;
+          padding: 7px 10px;
+        }
+
+        main {
+          width: calc(100% - 16px);
+          margin: 8px auto 20px;
+        }
+
+        .hero-card {
+          padding: 16px;
+        }
+
+        .hero-card p {
+          font-size: 15px;
         }
       }
     </style>
@@ -210,16 +197,43 @@
         <span class="mark"></span>
         <span>TerraBloom</span>
       </a>
-      <a href="game.html" class="play-cta" id="play-btn">
-        <span>Play Game</span>
-        <span class="triangle"></span>
-      </a>
+      <div class="top-links">
+        <a href="TerraBloom.html" class="pill-link secondary">Intro page</a>
+        <a href="game.html" class="pill-link primary">Prototype</a>
+      </div>
     </nav>
+
     <main>
-      <div class="badge">Game Page</div>
-      <h1>TerraBloom</h1>
-      <p>The real game will be live here.</p>
-      <a class="back-home" href="TerraBloom.html">Back to home</a>
+      <section class="hero-card" aria-label="Prototype intro">
+        <span class="eyebrow">Layout + concept demo</span>
+        <h1>Build a living Earth, one link at a time.</h1>
+        <p>
+          This MVP focuses on one grassland ecosystem for Grades 4–8. Place
+          sunlight, water, plants, and animals in the right order to watch Earth
+          bloom and learn why every species depends on others.
+        </p>
+      </section>
+
+      <div id="eco-app"></div>
     </main>
+
+    <script
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+      integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+      crossorigin="anonymous"
+    ></script>
+    <script src="ecosystem-config.js"></script>
+    <script src="ecosystem-logic.js"></script>
+    <script src="ecosystem.jsx" type="text/babel"></script>
   </body>
 </html>
