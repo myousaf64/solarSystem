@@ -97,17 +97,22 @@
         font-weight: 800;
         font-size: 15px;
         box-shadow: 0 5px 0 var(--bark);
+        text-decoration: none;
+      }
+      .play-cta,
+      .back-home {
         transition:
           transform 0.12s,
           box-shadow 0.12s;
-        text-decoration: none;
       }
-      .play-cta:hover {
+      .play-cta:hover,
+      .back-home:hover {
         transform: translateY(2px);
         box-shadow: 0 3px 0 var(--bark);
         background: #ec8550;
       }
-      .play-cta:active {
+      .play-cta:active,
+      .back-home:active {
         transform: translateY(6px);
         box-shadow: 0 0 0 var(--bark);
       }
