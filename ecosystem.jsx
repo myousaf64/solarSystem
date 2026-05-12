@@ -1,5 +1,11 @@
 /* TerraBloom Interactive ecosystem globe + organism cards */
 const { useState, useMemo } = React;
+const {
+  checkRequirements,
+  placeOrToggleOrganism,
+  calculateHealth,
+  calculateStatus,
+} = window.EcosystemLogic;
 
 const ORGANISMS = [
   {
@@ -270,66 +276,30 @@ const PLACEMENT_SLOTS = [
   { id: "fox", x: 22, y: 60, size: 12 },
 ];
 
-function checkRequirements(orgId, placed) {
-  const o = ORGANISMS.find((x) => x.id === orgId);
-  return o.requires.every((r) => placed.has(r));
-}
-
 function App() {
   const [placed, setPlaced] = useState(new Set());
   const [warning, setWarning] = useState(null);
   const [pulseId, setPulseId] = useState(null);
 
   const health = useMemo(() => {
-    return Math.min(100, Math.round((placed.size / ORGANISMS.length) * 100));
+    return calculateHealth(placed.size, ORGANISMS.length);
   }, [placed]);
 
   const status = useMemo(() => {
-    if (placed.size === 0) return { label: "Barren", color: "#A26538" };
-    if (placed.size < 3) return { label: "Stirring", color: "#E07A3E" };
-    if (placed.size < 6) return { label: "Sprouting", color: "#F5C04A" };
-    if (placed.size < 8) return { label: "Thriving", color: "#7AB648" };
-    return { label: "Bloomed!", color: "#4F8A35" };
+    return calculateStatus(placed.size);
   }, [placed]);
 
   function place(id) {
-    if (placed.has(id)) {
-      // remove
-      const next = new Set(placed);
-      next.delete(id);
-      // also remove anything that depended on it
-      let changed = true;
-      while (changed) {
-        changed = false;
-        for (const o of ORGANISMS) {
-          if (next.has(o.id) && !o.requires.every((r) => next.has(r))) {
-            next.delete(o.id);
-            changed = true;
-          }
-        }
-      }
-      setPlaced(next);
-      setWarning(null);
-      return;
+    const result = placeOrToggleOrganism(id, placed, ORGANISMS);
+    setPlaced(result.nextPlaced);
+    setWarning(result.warning);
+    setPulseId(result.pulseId);
+    if (result.pulseTimeoutMs !== null) {
+      setTimeout(() => setPulseId(null), result.pulseTimeoutMs);
     }
-    if (!checkRequirements(id, placed)) {
-      const o = ORGANISMS.find((x) => x.id === id);
-      const missing = o.requires
-        .filter((r) => !placed.has(r))
-        .map((r) => ORGANISMS.find((x) => x.id === r).name)
-        .join(" & ");
-      setWarning(`${o.name} need ${missing} first!`);
-      setPulseId(id + "-shake");
-      setTimeout(() => setPulseId(null), 500);
-      setTimeout(() => setWarning(null), 2400);
-      return;
+    if (result.warningTimeoutMs !== null) {
+      setTimeout(() => setWarning(null), result.warningTimeoutMs);
     }
-    const next = new Set(placed);
-    next.add(id);
-    setPlaced(next);
-    setWarning(null);
-    setPulseId(id + "-bounce");
-    setTimeout(() => setPulseId(null), 600);
   }
 
   function reset() {
@@ -449,7 +419,7 @@ function App() {
         <div style={appStyles.cards}>
           {ORGANISMS.map((o) => {
             const isPlaced = placed.has(o.id);
-            const ok = checkRequirements(o.id, placed);
+            const ok = checkRequirements(o.id, placed, ORGANISMS);
             const shaking = pulseId === o.id + "-shake";
             return (
               <button
