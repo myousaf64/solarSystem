@@ -5,7 +5,9 @@
   "scripts": {
     "lint": "npm run lint:js && npm run lint:html",
     "lint:js": "eslint ecosystem.jsx",
-    "lint:html": "htmlhint TerraBloom.html"
+    "lint:html": "htmlhint TerraBloom.html",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",
