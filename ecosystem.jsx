@@ -14,6 +14,17 @@ const {
 } = window.EcosystemConfig;
 
 const TYPE_ORDER = ["Abiotic", "Producer", "Primary consumer", "Secondary consumer"];
+const SUN_RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
+
+function formatNaturalList(items) {
+  if (items.length <= 1) {
+    return items[0] || "";
+  }
+  if (items.length === 2) {
+    return `${items[0]} and ${items[1]}`;
+  }
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
 
 function OrgIcon({ id, className }) {
   switch (id) {
@@ -21,11 +32,11 @@ function OrgIcon({ id, className }) {
       return (
         <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
           <circle cx="32" cy="32" r="14" fill="#F5C04A" stroke="#3A2A1F" strokeWidth="3" />
-          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
-            const r = (a * Math.PI) / 180;
+          {SUN_RAY_ANGLES.map((angle) => {
+            const r = (angle * Math.PI) / 180;
             return (
               <line
-                key={a}
+                key={angle}
                 x1={32 + Math.cos(r) * 20}
                 y1={32 + Math.sin(r) * 20}
                 x2={32 + Math.cos(r) * 28}
@@ -179,7 +190,7 @@ function App() {
     if (missing.length === 0) {
       return `Objective: add ${nextOrganism.name} next.`;
     }
-    const missingNames = missing.map((id) => organismById[id].name).join(" + ");
+    const missingNames = formatNaturalList(missing.map((id) => organismById[id].name));
     return `Objective: unlock ${nextOrganism.name} by placing ${missingNames}.`;
   }, [placed, organismById]);
 
@@ -341,7 +352,7 @@ function App() {
                   const requirements = item.requires.length
                     ? item.requires.map((id) => organismById[id].name).join(" + ")
                     : "None";
-                  const unlocks = unlocksById[item.id].length ? unlocksById[item.id].join(", ") : "No direct unlocks";
+                  const unlocks = unlocksById[item.id].length ? unlocksById[item.id].join(", ") : "None";
                   return (
                     <button
                       key={item.id}
